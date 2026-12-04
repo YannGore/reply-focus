@@ -1,0 +1,5 @@
+{
+  "name": "reply-focus",
+  "owner": { "name": "YannGore" },
+  "plugins": [{ "name": "reply-focus", "source": "./" }]
+}
