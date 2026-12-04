@@ -1,1 +1,1 @@
-{ "name": "reply-focus", "version": "0.1.0", "description": "Claude's replies get a coloured bar; tool calls and their output are drawn as one dim line (ctrl+o still shows all)." }
+{ "name": "reply-focus", "version": "0.1.0", "license": "MIT", "description": "Claude's replies get a coloured bar; tool calls and their output are drawn as one dim line (ctrl+o still shows all)." }
