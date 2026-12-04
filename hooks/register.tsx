@@ -59,8 +59,13 @@ function toolName(tool: string): string {
 
 export const register: Register = on => {
   on('ui.render', { component: 'AssistantMessage' }, ($, e, next) => {
-    // A summary row (ctrl+o off, text between tool calls folded) keeps Claude Code's own drawing.
-    if (e.surface !== 'terminal' || e.props.isSummary || !e.props.text.trim()) return next(e)
+    // Summary rows (text between tool calls, folded while ctrl+o is off) get the bar too, in
+    // place of the engine's ● bullet and faint "· summary" mark: they are Claude's words as well.
+    // An API error arrives as an assistant block too, with no flag of its own; left to the engine,
+    // so it never wears the reply bar and passes for an answer.
+    if (e.surface !== 'terminal' || !e.props.text.trim() || /^API Error\b/.test(e.props.text.trimStart())) {
+      return next(e)
+    }
     const { Box, Text, Markdown } = $.ui.resolve(e)
     // The gap above sits outside the bar, so the bar covers the words alone and never touches
     // the tool line before it.
